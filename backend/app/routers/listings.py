@@ -5,14 +5,21 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models import User
 from app.schemas import (
+    ListingCreateIn,
     ListingDetailOut,
+    ListingUpdateIn,
     PaginatedListingsOut,
     ReviewCreateIn,
     ReviewOut,
     ReviewsListOut,
     UnavailableDatesOut,
 )
-from app.services.auth import get_current_user, get_optional_user
+from app.services.auth import get_current_user, get_optional_user, require_host
+from app.services.host import (
+    create_host_listing,
+    soft_delete_host_listing,
+    update_host_listing,
+)
 from app.services.listings import (
     create_listing_review,
     get_listing_detail,
@@ -97,3 +104,31 @@ def add_listing_review(
     return create_listing_review(
         db, listing_id=listing_id, author=current_user, payload=payload
     )
+
+
+@router.post("", response_model=ListingDetailOut, status_code=status.HTTP_201_CREATED)
+def create_listing(
+    payload: ListingCreateIn,
+    current_host: User = Depends(require_host),
+    db: Session = Depends(get_db),
+) -> ListingDetailOut:
+    return create_host_listing(db, host=current_host, payload=payload)
+
+
+@router.put("/{listing_id}", response_model=ListingDetailOut)
+def update_listing(
+    listing_id: int,
+    payload: ListingUpdateIn,
+    current_host: User = Depends(require_host),
+    db: Session = Depends(get_db),
+) -> ListingDetailOut:
+    return update_host_listing(db, host=current_host, listing_id=listing_id, payload=payload)
+
+
+@router.delete("/{listing_id}")
+def delete_listing(
+    listing_id: int,
+    current_host: User = Depends(require_host),
+    db: Session = Depends(get_db),
+) -> dict:
+    return soft_delete_host_listing(db, host=current_host, listing_id=listing_id)

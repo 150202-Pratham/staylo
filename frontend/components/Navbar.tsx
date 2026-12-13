@@ -220,7 +220,7 @@ export function Navbar({
               href="/host"
               className="hidden lg:inline-flex items-center rounded-full px-4 py-2.5 text-sm font-semibold text-[#222222] hover:bg-[#f7f7f7] transition"
             >
-              {currentUser?.is_host ? "Host dashboard" : "Staylo your home"}
+              {currentUser?.is_host ? "Host dashboard" : "Become a host"}
             </Link>
 
             <button

@@ -69,7 +69,7 @@ export function BookingConfirmationClient({ bookingId }: { bookingId: number }) 
           </div>
         ) : (
           <div className="rounded-3xl border border-[#dddddd] bg-white shadow-sm overflow-hidden">
-            <div className="bg-emerald-50 border-b border-emerald-100 px-6 sm:px-8 py-6 flex items-center gap-4">
+            <div className="bg-emerald-50 border-b border-emerald-100 px-5 sm:px-8 py-6 flex items-center gap-3 sm:gap-4">
               <div className="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
@@ -140,22 +140,22 @@ export function BookingConfirmationClient({ bookingId }: { bookingId: number }) 
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link
                   href="/trips"
-                  className="rounded-xl bg-[#ff385c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#e00b41] transition"
+                  className="rounded-xl bg-[#ff385c] px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[#e00b41] transition"
                 >
                   View My Trips
                 </Link>
                 <Link
                   href={`/listings/${booking.listing_id}`}
-                  className="rounded-xl border border-[#222222] px-6 py-3 text-sm font-semibold text-[#222222] hover:bg-[#f7f7f7] transition"
+                  className="rounded-xl border border-[#222222] px-6 py-3 text-center text-sm font-semibold text-[#222222] hover:bg-[#f7f7f7] transition"
                 >
                   View stay details
                 </Link>
                 <Link
                   href="/"
-                  className="rounded-xl border border-[#dddddd] px-6 py-3 text-sm font-semibold text-[#717171] hover:text-[#222222] transition"
+                  className="rounded-xl border border-[#dddddd] px-6 py-3 text-center text-sm font-semibold text-[#717171] hover:text-[#222222] transition"
                 >
                   Explore more stays
                 </Link>

@@ -129,7 +129,9 @@ export function ListingCard({
             {listing.city}, {listing.country}
           </h3>
           <span className="inline-flex items-center gap-1 text-sm text-[#222222] shrink-0">
-            <Star className="w-3.5 h-3.5 fill-[#222222] text-[#222222]" />
+            {listing.rating !== null && (
+              <Star className="w-3.5 h-3.5 fill-[#222222] text-[#222222]" />
+            )}
             <span>
               {listing.rating !== null ? listing.rating.toFixed(2) : "New"}
             </span>
@@ -137,9 +139,9 @@ export function ListingCard({
         </div>
 
         <p className="text-sm text-[#717171] truncate">{listing.title}</p>
-        <p className="text-sm text-[#717171]">
+        <p className="text-sm text-[#717171] truncate">
           {listing.property_type} · {listing.bedrooms}{" "}
-          {listing.bedrooms === 1 ? "bed" : "beds"} · Up to {listing.max_guests} guests
+          {listing.bedrooms === 1 ? "bed" : "beds"} · {listing.max_guests} guests
         </p>
         <p className="pt-1 text-[15px] text-[#222222]">
           <span className="font-semibold tabular-nums">

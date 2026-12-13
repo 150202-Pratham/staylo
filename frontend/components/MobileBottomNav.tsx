@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Heart, Home, Search } from "lucide-react";
+import { Briefcase, Compass, Heart, Home } from "lucide-react";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
 
   const items = [
-    { href: "/", label: "Explore", icon: Search, active: pathname === "/" },
+    { href: "/", label: "Explore", icon: Compass, active: pathname === "/" },
     {
       href: "/wishlist",
       label: "Wishlists",

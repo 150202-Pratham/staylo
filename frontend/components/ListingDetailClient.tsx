@@ -182,14 +182,14 @@ export function ListingDetailClient({ listingId }: { listingId: number }) {
                 {listing.title}
               </h1>
               <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-                <div className="flex flex-wrap items-center gap-2 text-[#222222] font-medium">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#222222] font-medium">
                   <span className="inline-flex items-center gap-1 font-semibold">
                     <Star className="w-4 h-4 fill-[#222222]" />
                     {listing.rating !== null ? listing.rating.toFixed(2) : "New"}
                   </span>
                   {listing.review_count > 0 && (
                     <>
-                      <span>·</span>
+                      <span className="hidden sm:inline">·</span>
                       <a href="#reviews" className="underline font-semibold">
                         {listing.review_count}{" "}
                         {listing.review_count === 1 ? "review" : "reviews"}
@@ -198,15 +198,15 @@ export function ListingDetailClient({ listingId }: { listingId: number }) {
                   )}
                   {listing.host.is_superhost && (
                     <>
-                      <span>·</span>
+                      <span className="hidden sm:inline">·</span>
                       <span className="inline-flex items-center gap-1">
                         <Sparkles className="w-3.5 h-3.5 text-[#ff385c]" />
                         Superhost
                       </span>
                     </>
                   )}
-                  <span>·</span>
-                  <a href="#location" className="underline font-semibold">
+                  <span className="hidden sm:inline">·</span>
+                  <a href="#location" className="w-full sm:w-auto underline font-semibold">
                     {listing.city}, {listing.country}
                   </a>
                 </div>

@@ -1,6 +1,6 @@
 export function ListingGridSkeleton({ count = 12 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-x-6 gap-y-10">
       {Array.from({ length: count }).map((_, idx) => (
         <div key={idx} className="space-y-3 animate-pulse">
           <div className="aspect-[20/19] w-full rounded-xl bg-[#ebebeb]" />

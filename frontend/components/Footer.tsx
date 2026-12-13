@@ -55,7 +55,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-[#717171]">
               <li>
                 <Link href="/host" className="hover:underline">
-                  Staylo your home
+                  Become a host
                 </Link>
               </li>
               <li>

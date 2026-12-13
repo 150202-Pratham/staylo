@@ -209,7 +209,7 @@ export function CheckoutClient() {
 
               {/* Mocked Payment Section */}
               <section className="pb-6 border-b border-[#ebebeb] space-y-4">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className="text-xl font-semibold text-[#222222]">
                     Pay with (Mocked Card)
                   </h2>
@@ -221,7 +221,7 @@ export function CheckoutClient() {
                         "This demo uses a simulated card form. No real charge occurs. Real Stripe payments are coming soon."
                       )
                     }
-                    className="inline-flex items-center gap-1 rounded-full bg-[#fff0f3] px-3 py-1 text-xs font-semibold text-[#ff385c] cursor-pointer"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#fff0f3] px-3 py-1 text-xs font-semibold text-[#ff385c] cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     Demo mode
@@ -252,12 +252,12 @@ export function CheckoutClient() {
                         required
                         value={cardNumber}
                         onChange={(e) => setCardNumber(e.target.value)}
-                        className="w-full text-sm font-medium text-[#222222] focus:outline-none"
+                        className="w-full min-w-0 text-sm font-medium text-[#222222] focus:outline-none"
                       />
                     </div>
                   </label>
                   <div className="grid grid-cols-3 divide-x divide-[#b0b0b0]">
-                    <label className="block px-3.5 py-2.5">
+                    <label className="block min-w-0 px-3.5 py-2.5">
                       <span className="block text-[11px] font-semibold text-[#717171]">
                         Expiration
                       </span>
@@ -266,10 +266,10 @@ export function CheckoutClient() {
                         required
                         value={cardExpiry}
                         onChange={(e) => setCardExpiry(e.target.value)}
-                        className="w-full text-sm font-medium text-[#222222] focus:outline-none"
+                        className="w-full min-w-0 text-sm font-medium text-[#222222] focus:outline-none"
                       />
                     </label>
-                    <label className="block px-3.5 py-2.5">
+                    <label className="block min-w-0 px-3.5 py-2.5">
                       <span className="block text-[11px] font-semibold text-[#717171]">
                         CVC
                       </span>
@@ -278,10 +278,10 @@ export function CheckoutClient() {
                         required
                         value={cardCvc}
                         onChange={(e) => setCardCvc(e.target.value)}
-                        className="w-full text-sm font-medium text-[#222222] focus:outline-none"
+                        className="w-full min-w-0 text-sm font-medium text-[#222222] focus:outline-none"
                       />
                     </label>
-                    <label className="block px-3.5 py-2.5">
+                    <label className="block min-w-0 px-3.5 py-2.5">
                       <span className="block text-[11px] font-semibold text-[#717171]">
                         ZIP code
                       </span>
@@ -290,19 +290,21 @@ export function CheckoutClient() {
                         required
                         value={zipCode}
                         onChange={(e) => setZipCode(e.target.value)}
-                        className="w-full text-sm font-medium text-[#222222] focus:outline-none"
+                        className="w-full min-w-0 text-sm font-medium text-[#222222] focus:outline-none"
                       />
                     </label>
                   </div>
                 </div>
 
-                <p className="flex items-center gap-2 text-xs text-[#717171]">
-                  <Lock className="w-3.5 h-3.5" />
-                  Simulated payment — booking as{" "}
-                  <strong className="text-[#222222]">
-                    {currentUser ? currentUser.name : "No user selected"}
-                  </strong>
-                  . Server recalculates and locks all dates atomically.
+                <p className="flex items-start gap-2 text-xs text-[#717171]">
+                  <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                  <span>
+                    Simulated payment — booking as{" "}
+                    <strong className="text-[#222222]">
+                      {currentUser ? currentUser.name : "No user selected"}
+                    </strong>
+                    . Server recalculates and locks all dates atomically.
+                  </span>
                 </p>
               </section>
 
@@ -344,7 +346,7 @@ export function CheckoutClient() {
 
             {/* Right Summary Card */}
             <aside className="lg:col-span-5">
-              <div className="sticky top-28 rounded-2xl border border-[#dddddd] p-6 space-y-5 bg-white shadow-sm">
+              <div className="lg:sticky lg:top-28 rounded-2xl border border-[#dddddd] p-5 sm:p-6 space-y-5 bg-white shadow-sm">
                 <div className="flex gap-4 pb-5 border-b border-[#ebebeb]">
                   {listing.photos[0] && (
                     <img

@@ -11,7 +11,8 @@ Staylo is a full-stack demo marketplace for booking short stays. Guests can sear
 
 | Part | URL |
 | --- | --- |
-| Frontend (Vercel) | https://staylo-one.vercel.app |
+| Frontend (custom domain) | https://staylo.prathamgarg.me |
+| Frontend (Vercel alias) | https://staylo-one.vercel.app |
 | Backend (Railway) | https://backend-production-7e00e9e4.up.railway.app |
 | API docs (Swagger) | https://backend-production-7e00e9e4.up.railway.app/docs |
 

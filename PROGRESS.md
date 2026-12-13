@@ -38,7 +38,7 @@
 ## Deploy URLs
 - GitHub Repo: https://github.com/150202-Pratham/staylo
 - Backend (Railway): https://backend-production-7e00e9e4.up.railway.app (one replica, volume at `/data`)
-- Frontend (Vercel): https://staylo-one.vercel.app
+- Frontend (Vercel): https://staylo.prathamgarg.me (alias https://staylo-one.vercel.app)
 - API docs: https://backend-production-7e00e9e4.up.railway.app/docs
 
 ## Known Bugs / Notes

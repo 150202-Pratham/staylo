@@ -1,7 +1,7 @@
 # Staylo (Airbnb-Style Marketplace) — Progress Tracker
 
 **Started:** 2026-12-13 11:08 AM (PKT / UTC+5)  
-**Last Updated:** 2026-12-13 11:31 AM  
+**Last Updated:** 2026-12-13 1:15 PM  
 **Target Finish & Deploy:** 8:00 PM today (Hard Deadline: 9:00 PM)
 
 ## Done
@@ -13,14 +13,27 @@
   - Transactional `POST /api/bookings` (inserts booking + `booked_nights` atomically, rolls back with 409 on PK conflict), `GET /api/bookings/me`, `GET /api/bookings/{id}`, `POST /api/bookings/{id}/cancel` (releases `booked_nights`), `POST /api/listings/{id}/reviews`
   - Checkout (`/book`), Confirmation (`/bookings/[id]`), My Trips (`/trips`) with Upcoming/Past/Cancelled tabs, cancel modal, and post-stay review modal
   - `pytest` (9 passed covering overlap, adjacent half-open bookings, past dates, guest limits, server pricing, permissions, cancel/rebook)
+- **Phase 6 (Host CRUD & Dashboard):** `POST/PUT/DELETE /api/listings`, `POST /api/uploads`, `GET /api/host/listings`, `GET /api/host/bookings`, host dashboard at `/host` with listing form modal; host permission + soft-delete tests pass
+- **Phase 7 (Wishlist, toasts, responsive):**
+  - `GET /api/wishlist`, `PUT /api/wishlist/{id}`, `DELETE /api/wishlist/{id}` (login required), saved state returned as `is_wishlisted`
+  - `/wishlist` page with saved grid, heart removal, loading skeleton, empty and error states
+  - Global toast stack, Coming Soon modal, mobile bottom navigation, responsive header/search already in place
+  - `pytest` now 13 passed (wishlist list/add/remove, auth, missing listing)
 
 ## In Progress
 - **Phase 1 Cloud Deploy:** Awaiting public GitHub repo URL + Railway & Vercel setup
-- **Phase 6:** Host CRUD (`POST/PUT/DELETE /api/listings`, `/api/uploads`, `/api/host/listings`, `/api/host/bookings`) and Host Dashboard (`/host`)
+- **Phase 7 (UI comparison):** compared with airbnb.com and fixed: card grid density (up to 6 cols, 3 at tablet), card meta truncation and "New" without star, mobile detail meta wrapping and dangling separator, mobile nav icon, "Become a host" wording
+- **Phase 7 (host, trips, checkout UI):** fixed host dashboard mobile overflow and KPI height, tablet card width, trips mobile action row, checkout payment header and note wrapping, checkout mobile card-field overflow, checkout summary sticky only on desktop
+- **Phase 7 (confirmation and modals):** stacked and full-width confirmation buttons on phones, photo remove button visible on touch, amenity labels wrap instead of truncating; cancel and review modals checked at 390 and 1440 with no overflow
+
+## Phase 8 (docs done, live check pending)
+- Root `README.md`: overview, demo users, local setup, features, architecture and ER Mermaid diagrams, API table, booking rules, deploy steps, mocked parts, limitations, layout
+- `EXPLAIN.md`: folder/file walkthrough, booking flow line by line, schema rationale, 20 interview questions
+- Still to do: live end-to-end verification after deploy
 
 ## Next
-- Phase 7: Wishlist, toasts, responsive polish, UI comparison with Airbnb
-- Phase 8: `README.md`, `EXPLAIN.md`, live end-to-end verification
+- Cloud deploy (needs public GitHub repo URL + Railway/Vercel login), then live end-to-end checks
+- Phase 7 leftover: UI comparison with airbnb.com and final responsive polish
 
 ## Deploy URLs
 - GitHub Repo: _pending user repo URL_
@@ -28,4 +41,5 @@
 - Frontend (Vercel): _pending deploy_
 
 ## Known Bugs / Notes
-- Heart button on home/detail pages triggers `/api/wishlist` (to be added in Phase 7).
+- Auth is mocked with the `X-User-Id` header, not real authentication.
+- Deployment URLs still pending.

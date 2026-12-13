@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
+import { AppProvider } from "@/components/AppProvider";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -21,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${figtree.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-[#222222] font-sans">
-        {children}
+        <AppProvider>{children}</AppProvider>
       </body>
     </html>
   );

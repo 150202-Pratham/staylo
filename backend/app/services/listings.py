@@ -21,6 +21,7 @@ from app.schemas import (
     ListingSummaryOut,
     PaginatedListingsOut,
     ReviewAuthorOut,
+    ReviewCreateIn,
     ReviewOut,
     ReviewsListOut,
 )
@@ -283,4 +284,34 @@ def get_listing_reviews(db: Session, listing_id: int) -> ReviewsListOut:
         average_rating=avg,
         total=total,
         items=items,
+    )
+
+
+def create_listing_review(
+    db: Session,
+    *,
+    listing_id: int,
+    author: User,
+    payload: ReviewCreateIn,
+) -> ReviewOut:
+    get_active_listing_or_404(db, listing_id)
+    review = Review(
+        listing_id=listing_id,
+        author_id=author.id,
+        booking_id=payload.booking_id,
+        rating=payload.rating,
+        comment=payload.comment.strip(),
+    )
+    db.add(review)
+    db.commit()
+    db.refresh(review)
+    return ReviewOut(
+        id=review.id,
+        listing_id=review.listing_id,
+        author_id=review.author_id,
+        booking_id=review.booking_id,
+        rating=review.rating,
+        comment=review.comment,
+        created_at=review.created_at,
+        author=ReviewAuthorOut.model_validate(author),
     )

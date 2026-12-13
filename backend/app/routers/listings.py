@@ -1,5 +1,5 @@
 from datetime import date
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -7,11 +7,14 @@ from app.models import User
 from app.schemas import (
     ListingDetailOut,
     PaginatedListingsOut,
+    ReviewCreateIn,
+    ReviewOut,
     ReviewsListOut,
     UnavailableDatesOut,
 )
-from app.services.auth import get_optional_user
+from app.services.auth import get_current_user, get_optional_user
 from app.services.listings import (
+    create_listing_review,
     get_listing_detail,
     get_listing_reviews,
     get_unavailable_dates,
@@ -82,3 +85,15 @@ def listing_reviews(
     db: Session = Depends(get_db),
 ) -> ReviewsListOut:
     return get_listing_reviews(db, listing_id)
+
+
+@router.post("/{listing_id}/reviews", response_model=ReviewOut, status_code=status.HTTP_201_CREATED)
+def add_listing_review(
+    listing_id: int,
+    payload: ReviewCreateIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ReviewOut:
+    return create_listing_review(
+        db, listing_id=listing_id, author=current_user, payload=payload
+    )

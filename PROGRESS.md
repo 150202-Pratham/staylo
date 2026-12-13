@@ -43,5 +43,5 @@
 
 ## Known Bugs / Notes
 - Auth is mocked with the `X-User-Id` header, not real authentication.
-- Railway and Vercel do not auto-deploy from GitHub yet; deploys are manual.
-- Vercel needs Root Directory `frontend` if Git auto-deploy is turned on later.
+- Vercel deploys on every push to `master` (Root Directory `frontend`). Railway still deploys by hand.
+- `staylo.prathamgarg.me` points to Vercel by CNAME (`cname.vercel-dns.com`). Vercel serves the site over HTTP now and issues the HTTPS certificate itself.

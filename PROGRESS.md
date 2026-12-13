@@ -21,7 +21,7 @@
   - `pytest` now 13 passed (wishlist list/add/remove, auth, missing listing)
 
 ## In Progress
-- **Phase 1 Cloud Deploy:** Awaiting public GitHub repo URL + Railway & Vercel setup
+- **Phase 1 Cloud Deploy:** GitHub repo pushed; Railway & Vercel setup pending
 - **Phase 7 (UI comparison):** compared with airbnb.com and fixed: card grid density (up to 6 cols, 3 at tablet), card meta truncation and "New" without star, mobile detail meta wrapping and dangling separator, mobile nav icon, "Become a host" wording
 - **Phase 7 (host, trips, checkout UI):** fixed host dashboard mobile overflow and KPI height, tablet card width, trips mobile action row, checkout payment header and note wrapping, checkout mobile card-field overflow, checkout summary sticky only on desktop
 - **Phase 7 (confirmation and modals):** stacked and full-width confirmation buttons on phones, photo remove button visible on touch, amenity labels wrap instead of truncating; cancel and review modals checked at 390 and 1440 with no overflow
@@ -32,14 +32,14 @@
 - Still to do: live end-to-end verification after deploy
 
 ## Next
-- Cloud deploy (needs public GitHub repo URL + Railway/Vercel login), then live end-to-end checks
-- Phase 7 leftover: UI comparison with airbnb.com and final responsive polish
+- Cloud deploy (needs Railway/Vercel login), then live end-to-end checks
+- Phase 7 UI comparison and responsive polish: done
 
 ## Deploy URLs
-- GitHub Repo: _pending user repo URL_
+- GitHub Repo: https://github.com/150202-Pratham/staylo
 - Backend (Railway / Render): _pending deploy_
 - Frontend (Vercel): _pending deploy_
 
 ## Known Bugs / Notes
 - Auth is mocked with the `X-User-Id` header, not real authentication.
-- Deployment URLs still pending.
+- Railway and Vercel deploy URLs still pending.

@@ -7,7 +7,7 @@ from sqlalchemy import text
 from app.config import CORS_ORIGINS, DB_PATH, UPLOAD_DIR
 from app.db import Base, SessionLocal, engine
 from app.errors import register_exception_handlers
-from app.routers import bookings, host, listings, users
+from app.routers import bookings, host, listings, users, wishlist
 from app.seed import seed_if_empty
 
 
@@ -48,6 +48,7 @@ app.include_router(users.router)
 app.include_router(listings.router)
 app.include_router(bookings.router)
 app.include_router(host.router)
+app.include_router(wishlist.router)
 
 
 @app.get("/api/health", tags=["System"])

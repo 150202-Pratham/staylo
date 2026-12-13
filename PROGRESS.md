@@ -32,14 +32,16 @@
 - Still to do: live end-to-end verification after deploy
 
 ## Next
-- Cloud deploy (needs Railway/Vercel login), then live end-to-end checks
-- Phase 7 UI comparison and responsive polish: done
+- Live end-to-end checks that write data: booking, double-booking 409, cancel, host create/edit, upload
+- Auto-deploy on push (needs the Railway and Vercel GitHub apps installed)
 
 ## Deploy URLs
 - GitHub Repo: https://github.com/150202-Pratham/staylo
-- Backend (Railway / Render): _pending deploy_
-- Frontend (Vercel): _pending deploy_
+- Backend (Railway): https://backend-production-7e00e9e4.up.railway.app (one replica, volume at `/data`)
+- Frontend (Vercel): https://staylo-one.vercel.app
+- API docs: https://backend-production-7e00e9e4.up.railway.app/docs
 
 ## Known Bugs / Notes
 - Auth is mocked with the `X-User-Id` header, not real authentication.
-- Railway and Vercel deploy URLs still pending.
+- Railway and Vercel do not auto-deploy from GitHub yet; deploys are manual.
+- Vercel needs Root Directory `frontend` if Git auto-deploy is turned on later.

@@ -11,11 +11,11 @@ Staylo is a full-stack demo marketplace for booking short stays. Guests can sear
 
 | Part | URL |
 | --- | --- |
-| Frontend (Vercel) | _pending deploy_ |
-| Backend (Railway) | _pending deploy_ |
-| API docs (Swagger) | `<backend-url>/docs` |
+| Frontend (Vercel) | https://staylo-one.vercel.app |
+| Backend (Railway) | https://backend-production-7e00e9e4.up.railway.app |
+| API docs (Swagger) | https://backend-production-7e00e9e4.up.railway.app/docs |
 
-Deployment files are ready (`backend/Dockerfile`, `backend/railway.toml`, `frontend/vercel.json`, `.env.example`). See [Deploy](#deploy).
+The backend runs on Railway with one replica and a volume mounted at `/data` for the SQLite file and uploaded photos. The Next.js app rewrites `/api/*` to `BACKEND_URL`, so the browser talks to one origin. Deployment files: `backend/Dockerfile`, `backend/railway.toml`, `frontend/vercel.json`, `.env.example`. See [Deploy](#deploy).
 
 ## Demo users (mock login)
 
@@ -287,7 +287,9 @@ If you use Render free instead of Railway: its disk is wiped on restart, redeplo
 - No rate limit, no real session, no password.
 - A review can be posted without a completed booking through the API; the UI only offers reviews for past trips.
 - Search uses `LIKE` matching and simple date overlap; there is no full-text index.
-- The deploy URLs above are still pending.
+- Railway runs one backend replica with a volume at `/data`; the SQLite file and uploads live there.
+- Auto-deploy from GitHub is not connected yet. A new push needs a manual deploy until the GitHub app is installed on Railway and Vercel.
+- Vercel needs Root Directory `frontend` if Git auto-deploy is turned on later.
 
 ## Project layout
 

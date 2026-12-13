@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Staylo">
+  <rect width="64" height="64" rx="14" fill="#ff385c" />
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+    <path d="M16 30.5 32 17l16 13.5" />
+    <path d="M20.5 28.5V46a3 3 0 0 0 3 3h17a3 3 0 0 0 3-3V28.5" />
+    <circle cx="32" cy="37" r="5" fill="#ff385c" />
+  </g>
+</svg>
